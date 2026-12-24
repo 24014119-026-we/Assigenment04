@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Record Keeper</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Record Keeper home">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>Record Keeper</span>
+        </a>
+        <div class="student-info" aria-label="Student information">
+          <span class="student-name">Tayyab Ali</span>
+          <span class="student-divider" aria-hidden="true"></span>
+          <span>24014119-026</span>
+          <span class="student-meta">Computer Science · Section D</span>
+        </div>
+        <span class="connection"><span class="connection-dot"></span> Local database</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Keep things in order.</h1>
+        <p class="intro-copy">A simple place to create, update, and manage your records.</p>
+      </section>
+
+      <section class="workspace" aria-label="Records">
+        <div class="table-bar">
+          <div>
+            <p class="section-label">COLLECTION</p>
+            <h2 id="collection-title">Table A</h2>
+          </div>
+          <label class="table-picker">
+            <span class="visually-hidden">Choose a collection</span>
+            <select id="table-select">
+              <option value="tablea">Table A</option>
+              <option value="tableb">Table B</option>
+              <option value="tablec">Table C</option>
+              <option value="tabled">Table D</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel records-panel" aria-labelledby="records-heading">
+            <div class="panel-heading">
+              <div>
+                <h3 id="records-heading">Records</h3>
+                <p id="record-count" class="muted">Loading records…</p>
+              </div>
+              <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh records" title="Refresh">↻</button>
+            </div>
+            <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Created</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="records-body"></tbody>
+              </table>
+              <div id="empty-state" class="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">✦</span>
+                <strong>No records yet</strong>
+                <span>Add your first record using the form.</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel form-panel" aria-labelledby="form-heading">
+            <div class="form-heading">
+              <span class="form-icon" aria-hidden="true">＋</span>
+              <div>
+                <h3 id="form-heading">New record</h3>
+                <p class="muted">Add an item to this collection.</p>
+              </div>
+            </div>
+            <form id="record-form">
+              <label for="record-name">Name</label>
+              <input id="record-name" name="name" type="text" maxlength="200" placeholder="e.g. Project notes" required autocomplete="off">
+              <p class="field-hint">Give your record a clear, memorable name.</p>
+              <button id="submit-button" class="primary-button" type="submit">Create record <span aria-hidden="true">→</span></button>
+              <button id="cancel-edit" class="cancel-button" type="button" hidden>Cancel editing</button>
+            </form>
+          </aside>
+        </div>
+        <p class="footnote">Changes are saved directly to your local SQLite database.</p>
+      </section>
+    </main>
+  </body>
+</html>
